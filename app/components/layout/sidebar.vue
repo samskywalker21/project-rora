@@ -13,13 +13,21 @@ const { data: session } = await authClient.useSession( useFetch )
 
 const main: NavigationMenuItem[] = [
   {
-    label: 'Home',
-    type: 'label',
-  },
-  {
     label: 'Dashboard',
     type: 'link',
     to: '/dashboard',
+  },
+]
+
+const specimen: NavigationMenuItem[] = [
+  {
+    label: 'Specimen',
+    type: 'label',
+  },
+  {
+    label: 'Masterlist',
+    type: 'link',
+    to: '/specimen/masterlist',
   },
 ]
 
@@ -38,10 +46,16 @@ const admin: NavigationMenuItem[] = [
     type: 'link',
     to: '/admin/facilities',
   },
+  {
+    label: 'Laboratory Tests',
+    type: 'link',
+    to: '/admin/tests',
+  },
 ]
 
 const items = computed( () => {
   let composedItems = main
+  composedItems.push( ...specimen )
 
   if ( session.value?.user.role === 'admin' ) {
     composedItems.push( ...admin )

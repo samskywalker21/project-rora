@@ -1,9 +1,10 @@
 <template>
   <div
-    class="flex flex-row-reverse justify-between items-center w-full min-h-(--ui-header-height) border border-pink-400 px-4"
+    class="flex flex-row-reverse justify-between items-center w-full min-h-(--ui-header-height) px-4"
   >
-    <div class="flex flex-row">
-      <UColorModeButton />
+    <div class="flex flex-row gap-2">
+      <UColorModeButton variant="link" />
+      <SessionUser />
     </div>
     <UButton
       class="lg:hidden"
