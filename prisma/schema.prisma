@@ -17,19 +17,6 @@ enum Role {
   admin
 }
 
-enum SpecimenReason {
-  B
-  M
-  PT1
-  PT2
-  D
-}
-
-enum SpecimenHistory {
-  N
-  R
-}
-
 model User {
   id              String         @id @default(uuid(7))
   name            String
@@ -118,16 +105,16 @@ model LabTest {
 }
 
 model Specimen {
-  id            BigInt           @id @default(autoincrement())
-  serial        String?          @unique
+  id            BigInt         @id @default(autoincrement())
+  serial        String?        @unique
   lastName      String
   firstName     String
-  middleName    String           @default("N/A")
+  middleName    String         @default("N/A")
   facilityId    Int
-  facility      Facility         @relation(fields: [facilityId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  reason        SpecimenReason?
+  facility      Facility       @relation(fields: [facilityId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  reason        String?
   followUp      Int?
-  history       SpecimenHistory?
+  history       String?
   volume        Float?
   consistency   String?
   dateCollected DateTime?
@@ -135,11 +122,11 @@ model Specimen {
   status        String?
   remarks       String?
   createdById   String
-  createdBy     User             @relation(name: "SpecimenCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  createdAt     DateTime         @default(now())
+  createdBy     User           @relation(name: "SpecimenCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdAt     DateTime       @default(now())
   updatedById   String
-  updatedBy     User             @relation(name: "SpecimenUpdatedBy", fields: [updatedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  updatedAt     DateTime         @updatedAt
+  updatedBy     User           @relation(name: "SpecimenUpdatedBy", fields: [updatedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  updatedAt     DateTime       @updatedAt
   specimenTests SpecimenTest[]
 
   @@map("specimens")
