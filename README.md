@@ -20,11 +20,11 @@ A Nuxt 4 web app with username/password login.
 
 2. Copy `.env.example` to `.env` and fill it in:
 
-   | Variable             | Description                                                     |
-   | -------------------- | --------------------------------------------------------------- |
-   | `DATABASE_URL`       | PostgreSQL connection string                                    |
-   | `BETTER_AUTH_SECRET` | A long random string, used to sign sessions                     |
-   | `BETTER_AUTH_URL`    | The app's base URL, for example `http://localhost:3000`         |
+   | Variable             | Description                                             |
+   | -------------------- | ------------------------------------------------------- |
+   | `DATABASE_URL`       | PostgreSQL connection string                            |
+   | `BETTER_AUTH_SECRET` | A long random string, used to sign sessions             |
+   | `BETTER_AUTH_URL`    | The app's base URL, for example `http://localhost:3000` |
 
    The app checks these variables when it starts and stops if one is missing or not valid.
 
@@ -47,13 +47,13 @@ A Nuxt 4 web app with username/password login.
 
 ## Scripts
 
-| Command                         | What it does                              |
-| ------------------------------- | ----------------------------------------- |
-| `pnpm dev`                      | Start the development server              |
-| `pnpm build`                    | Build for production                      |
-| `pnpm preview`                  | Preview the production build locally      |
-| `pnpm exec biome check .`         | Lint and check formatting                 |
-| `pnpm exec biome check --write .` | Fix lint issues and format the code       |
+| Command                           | What it does                         |
+| --------------------------------- | ------------------------------------ |
+| `pnpm dev`                        | Start the development server         |
+| `pnpm build`                      | Build for production                 |
+| `pnpm preview`                    | Preview the production build locally |
+| `pnpm exec biome check .`         | Lint and check formatting            |
+| `pnpm exec biome check --write .` | Fix lint issues and format the code  |
 
 ## Database changes
 
