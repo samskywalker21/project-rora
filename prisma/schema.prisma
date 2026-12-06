@@ -17,20 +17,36 @@ enum Role {
   admin
 }
 
+enum SpecimenReason {
+  B
+  M
+  PT1
+  PT2
+  D
+}
+
+enum SpecimenHistory {
+  N
+  R
+}
+
 model User {
-  id            String    @id @default(uuid(7))
-  name          String
-  firstName     String
-  lastName      String
-  username      String
-  email         String
-  emailVerified Boolean   @default(false)
-  image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  sessions      Session[]
-  accounts      Account[]
-  role          Role      @default(user)
+  id              String         @id @default(uuid(7))
+  name            String
+  firstName       String
+  lastName        String
+  username        String
+  email           String
+  emailVerified   Boolean        @default(false)
+  image           String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  sessions        Session[]
+  accounts        Account[]
+  role            Role           @default(user)
+  createdSpecimen Specimen[]     @relation(name: "SpecimenCreatedBy")
+  updatedSpecimen Specimen[]     @relation(name: "SpecimenUpdatedBy")
+  testReleased    SpecimenTest[] @relation(name: "SpecimenTestReleasedBy")
 
   @@unique([username])
   @@map("users")
@@ -82,4 +98,64 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+model Facility {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  specimens Specimen[]
+
+  @@map("facilities")
+}
+
+model LabTest {
+  id            Int            @id @default(autoincrement())
+  code          String         @unique
+  name          String
+  specimenTests SpecimenTest[]
+
+  @@map("lab_tests")
+}
+
+model Specimen {
+  id            BigInt           @id @default(autoincrement())
+  serial        String?          @unique
+  lastName      String
+  firstName     String
+  middleName    String           @default("N/A")
+  facilityId    Int
+  facility      Facility         @relation(fields: [facilityId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  reason        SpecimenReason?
+  followUp      Int?
+  history       SpecimenHistory?
+  volume        Float?
+  consistency   String?
+  dateCollected DateTime?
+  dateReceived  DateTime?
+  status        String?
+  remarks       String?
+  createdById   String
+  createdBy     User             @relation(name: "SpecimenCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdAt     DateTime         @default(now())
+  updatedById   String
+  updatedBy     User             @relation(name: "SpecimenUpdatedBy", fields: [updatedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  updatedAt     DateTime         @updatedAt
+  specimenTests SpecimenTest[]
+
+  @@map("specimens")
+}
+
+model SpecimenTest {
+  id           BigInt    @id @default(autoincrement())
+  specimenId   BigInt
+  specimen     Specimen  @relation(fields: [specimenId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  labTestId    Int
+  labTest      LabTest   @relation(fields: [labTestId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  status       String?
+  tat          Float?
+  releaseDate  DateTime?
+  releasedById String?
+  releasedBy   User?     @relation(name: "SpecimenTestReleasedBy", fields: [releasedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@map("specimen_tests")
 }
