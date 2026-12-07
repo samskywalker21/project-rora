@@ -34,6 +34,7 @@ import * as z from 'zod'
 
 definePageMeta( {
   layout: 'auth',
+  middleware: 'no-auth',
 } )
 
 const toast = useToast()
@@ -54,6 +55,7 @@ const state = reactive< FormSchema >( {
 async function submitForm( event: FormSubmitEvent< FormSchema > ) {
   const { username, password } = event.data
 
+  clearNuxtData()
   const res = await authClient.signIn.username( { username, password } )
 
   if ( res.error ) {
@@ -70,7 +72,7 @@ async function submitForm( event: FormSubmitEvent< FormSchema > ) {
     description: 'Welcome',
     color: 'success',
   } )
-  await navigateTo( '/dashboard', {
+  return navigateTo( '/dashboard', {
     replace: true,
   } )
 }

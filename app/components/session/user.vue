@@ -30,8 +30,8 @@ const items: DropdownMenuItem[][] = [
 
 async function handleLogout() {
   await authClient.signOut()
-
-  await navigateTo( '/' )
+  clearNuxtData()
+  return navigateTo( '/' )
 }
 </script>
 
