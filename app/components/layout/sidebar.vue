@@ -1,5 +1,5 @@
 <template>
-  <USidebar v-model:open="open">
+  <USidebar title="Project RORA" v-model:open="open">
     <UNavigationMenu orientation="vertical" variant="link" :items="items" />
   </USidebar>
 </template>
@@ -23,6 +23,11 @@ const specimen: NavigationMenuItem[] = [
   {
     label: 'Specimen',
     type: 'label',
+  },
+  {
+    label: 'Add Specimen',
+    type: 'link',
+    to: '/specimen/add',
   },
   {
     label: 'Masterlist',
