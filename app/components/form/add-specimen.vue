@@ -81,7 +81,11 @@
           :items="rfe"
         />
       </UFormField>
-      <UFormField label="Follow-up Number" name="followUp">
+      <UFormField
+        label="Follow-up Number"
+        name="followUp"
+        v-show="state.reason === 'M'"
+      >
         <UInput class="w-full" v-model="state.followUp" />
       </UFormField>
       <!-- Specimen Information Section -->
@@ -107,6 +111,8 @@
 
 <script lang="ts" setup>
 import type { FormSubmitEvent, ToggleGroupItem } from '@nuxt/ui'
+
+const toast = useToast()
 
 const { data: facilities } = await useFetch( '/api/v1/facilities', {
   key: 'facilities',
@@ -187,8 +193,43 @@ const state: Partial< SpecimenInput > = reactive( {
   remarks: undefined,
 } )
 
+function resetForm() {
+  state.facilityId = undefined
+  state.dateCollected = undefined
+  state.dateReceived = undefined
+  state.lastName = undefined
+  state.firstName = undefined
+  state.middleName = undefined
+  state.serial = undefined
+  state.volume = undefined
+  state.consistency = undefined
+  state.history = undefined
+  state.status = undefined
+  state.reason = undefined
+  state.followUp = undefined
+  state.specimenTests = []
+  state.remarks = undefined
+}
+
 async function submitForm( event: FormSubmitEvent< SpecimenInput > ) {
-  console.log( event.data )
+  const body = event.data
+
+  await $fetch( '/api/v1/specimen/add', {
+    method: 'POST',
+    body,
+  } )
+    .then( () => {
+      toast.add( {
+        title: 'Success',
+        description: 'Specimen added successfully',
+        color: 'success',
+      } )
+
+      resetForm()
+    } )
+    .catch( error => {
+      useFetchError( error )
+    } )
 }
 </script>
 
