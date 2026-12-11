@@ -105,7 +105,7 @@ model LabTest {
 }
 
 model Specimen {
-  id            BigInt         @id @default(autoincrement())
+  id            String         @id @default(uuid(7))
   serial        String?        @unique
   lastName      String
   firstName     String
@@ -133,8 +133,8 @@ model Specimen {
 }
 
 model SpecimenTest {
-  id           BigInt    @id @default(autoincrement())
-  specimenId   BigInt
+  id           String    @id @default(uuid(7))
+  specimenId   String
   specimen     Specimen  @relation(fields: [specimenId], references: [id], onUpdate: Cascade, onDelete: Restrict)
   labTestId    Int
   labTest      LabTest   @relation(fields: [labTestId], references: [id], onUpdate: Cascade, onDelete: Restrict)
