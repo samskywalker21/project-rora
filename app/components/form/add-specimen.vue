@@ -1,6 +1,6 @@
 <template>
   <UForm
-    class="flex flex-col gap-4"
+    class="flex flex-col gap-4 max-w-250"
     :schema="specimenInputSchema"
     :state="state"
     @submit="submitForm"
